@@ -29,16 +29,20 @@ public class Cave extends JFrame{
     public final int ROW;
     private double probaCell;
 
+    public static final Color WALL = Color.BLACK;
+    public static final Color VOID = Color.WHITE;
+    public static final double BASE_CELL_DENSITY = 0.5;
+    public static final int BASE_COLS = 100;
+    public static final int BASE_ROWS = 100;
+
     public Cave(int width, int height, int colCell, int rowCell){
-        this(width, height, colCell, rowCell, 0.5);
+        this(width, height, colCell, rowCell, BASE_CELL_DENSITY);
     }
 
     public Cave(int width, int height, int colCell, int rowCell, double probaCell){
         super("cave");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(width, height);
-
-        
         
         ROW = rowCell;
         COL = colCell;
@@ -101,9 +105,9 @@ public class Cave extends JFrame{
                 
                 boolean isAlise = rand.nextDouble() < probaCell;
                 if (isAlise)
-                    cell = new ColorSquare(Color.BLACK, cellDimension);
+                    cell = new ColorSquare(WALL, cellDimension);
                 else
-                    cell = new ColorSquare(Color.WHITE, cellDimension);
+                    cell = new ColorSquare(VOID, cellDimension);
 
                 gridCell.add(cell);
                 gridPanel.add(cell);
@@ -133,27 +137,29 @@ public class Cave extends JFrame{
         ArrayList<ColorSquare> newGridCell = new ArrayList<>(gridCell);
         for (int i = 0; i < COL; i++) {
             for (int j = 0; j < ROW; j++) {
-                int neighbord = 0;
-                Color currentCellColor = gridCell.get(i * COL + j).color;
+                int walls = countWallAround(i, j);
 
-                for (int ni = -1; ni <= 1; ni++) {
-                    for (int nj = -1; nj <= 1; nj++) {
-                        int neighborCellPosition = (i + ni) * COL + (j + nj); 
-                        if (isOnGrid(i + ni, j + nj)){
-                            neighbord += gridCell.get(neighborCellPosition).color == currentCellColor ? 1 : 0; 
-                        }
-                    }
-                }
-                neighbord--;
-
-                if (gridCell.get(i * COL + j).color == Color.WHITE)
-                    newGridCell.get(i * COL + j).color = neighbord >= 4 ? Color.WHITE : Color.BLACK;
-                else
-                    newGridCell.get(i * COL + j).color = neighbord >= 4 ? Color.BLACK : Color.WHITE;
-
+                newGridCell.get(i * COL + j).color = walls >= 5 ? WALL : VOID;
             }
         }
         gridCell = newGridCell;
+    }
+
+    private ColorSquare getColorSquareFromPose(int x, int y){
+        return gridCell.get(x * COL + y);
+    }
+
+    private int countWallAround(int x, int y){
+        int neighbord = 0;
+
+        for (int ni = -1; ni <= 1; ni++) {
+            for (int nj = -1; nj <= 1; nj++) {
+                if (isOnGrid(x + ni, y + nj) && getColorSquareFromPose(x + ni, y + nj).color == WALL){
+                    neighbord ++; 
+                }
+            }
+        }
+        return neighbord--; // avoid central cell
     }
 
     private boolean isOnGrid(int x, int y){

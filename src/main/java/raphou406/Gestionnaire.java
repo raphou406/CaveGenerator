@@ -20,7 +20,7 @@ public class Gestionnaire extends JFrame{
 
     public Gestionnaire(Simulation simu){
         super();
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 
         simulation = simu;
 

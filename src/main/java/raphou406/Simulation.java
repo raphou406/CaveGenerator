@@ -22,17 +22,16 @@ public class Simulation {
     }
 
     public void restartCave(double probaCell){
-        cave.dispose();
-        cave = new Cave(1200, 1200, 50, 50, probaCell);
+        restartCave(Cave.BASE_COLS, Cave.BASE_ROWS, probaCell);
     }
     
     public void restartCave(int col, int row){
-        cave.dispose();
-        cave = new Cave(1200, 1200, col, row);
+        restartCave(col, row, Cave.BASE_CELL_DENSITY);
     }
     
     public void restartCave(int col, int row, double probaCell){
         cave.dispose();
         cave = new Cave(1200, 1200, col, row, probaCell);
+        cave.setSimulation(this);
     }
 }
