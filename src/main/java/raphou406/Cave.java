@@ -154,12 +154,16 @@ public class Cave extends JFrame{
 
         for (int ni = -1; ni <= 1; ni++) {
             for (int nj = -1; nj <= 1; nj++) {
-                if (isOnGrid(x + ni, y + nj) && getColorSquareFromPose(x + ni, y + nj).color == WALL){
+                if (isWall(x + ni, y + nj)){
                     neighbord ++; 
                 }
             }
         }
         return neighbord--; // avoid central cell
+    }
+
+    private boolean isWall(int x, int y){
+        return !isOnGrid(x, y) || getColorSquareFromPose(x, y).color == WALL;
     }
 
     private boolean isOnGrid(int x, int y){
