@@ -74,6 +74,7 @@ public class Cave extends JFrame{
             if (simulation == null){
                 JOptionPane.showMessageDialog(this, "Impossible de lancer la fenetre de configuartion, simulation non initialisé.", "Config Simulation",JOptionPane.ERROR_MESSAGE);
             }else{
+                simulation.gestionnaireCave.dispose();
                 simulation.setGestionnaireCave(new Gestionnaire(simulation));
             }
         });
